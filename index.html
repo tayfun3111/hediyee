@@ -294,87 +294,101 @@
       flex-shrink: 0;
     }
 
-   /* Fotoğraflar */
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
+    /* Fotoğraflar */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
 
-.photo-item {
-  aspect-ratio: 4 / 5;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,0.03);
-  position: relative;
-  cursor: zoom-in;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-}
+    .photo-item {
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      position: relative;
+      cursor: zoom-in;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
-.photo-item img {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+    .photo-item img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-.photo-fallback {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 16px;
-  font-size: 13px;
-  color: var(--muted);
-  pointer-events: none;
-}
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      pointer-events: none;
+    }
 
-/* Büyütme (Lightbox) */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background: rgba(0, 0, 0, 0.9);
-}
+    /* Video Oynatıcı */
+    .video-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b090a;
+    }
 
-.lightbox.open {
-  display: flex;
-}
+    .video-wrap video {
+      width: 100%;
+      max-height: 480px;
+      display: block;
+      background: #000;
+    }
 
-.lightbox img {
-  max-width: 100%;
-  max-height: 88vh;
-  border-radius: 14px;
-  object-fit: contain;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-}
+    /* Büyütme (Lightbox) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.9);
+    }
 
-.lightbox-close {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  width: 42px;
-  height: 42px;
-  border: none;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-}
+    .lightbox.open {
+      display: flex;
+    }
 
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
 
     /* Doğum gününe özel romantik yıldız gökyüzü */
     .birth-sky {
@@ -398,7 +412,6 @@
     .sky-chart .real-star { fill:#f4f0e6; filter:drop-shadow(0 0 2px rgba(225,235,255,.55)); }
     .sky-chart .bright { fill:#fff7df; filter:drop-shadow(0 0 7px rgba(255,235,190,.95)); }
     .sky-chart text { fill:rgba(215,226,245,.75); font:11px Georgia,serif; letter-spacing:.04em; }
-    .sky-chart .milkyway { fill:none; stroke:rgba(180,196,230,.09); stroke-width:82; filter:blur(18px); }
     .sky-glow {
       position: absolute;
       width: 70%;
@@ -434,14 +447,6 @@
       font-style: italic;
       font-size: 1.25rem;
     }
-    .sky-note {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.6;
-    }
-    @keyframes starDrift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-35px,24px,0); } }
-    @keyframes starTwinkle { from { opacity: .45; } to { opacity: 1; } }
 
     /* 100 sebep kavanozu */
     .reasons-jar-wrap {
@@ -769,7 +774,7 @@
     <!-- Açelya'nın doğduğu gece: tarih temalı yıldızlı gökyüzü -->
     <section class="section-card">
       <h2 class="section-title">Açelya'nın Yıldızları ✨</h2>
-      <p class="section-sub">Edirne · 30 Eylül 2004 ·</p>
+      <p class="section-sub">Edirne · 30 Eylül 2004 · 21.00</p>
       <div class="birth-sky" aria-label="Edirne, 30 Eylül 2004 saat 21.00 gökyüzü yıldız haritası">
         <svg class="sky-chart" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
@@ -784,7 +789,6 @@
 <path d="M0 355 Q160 330 310 360 T650 350 T1000 355 L1000 500 L0 500Z" fill="url(#horizonGlow)"/>
 <path class="sky-guide" d="M103.9,62.0 L543.1,187.2"/><path class="sky-guide" d="M103.9,62.0 L752.9,131.7"/><path class="sky-guide" d="M752.9,131.7 L543.1,187.2"/><path class="sky-guide" d="M130.5,225.5 L241.9,241.7"/><path class="sky-guide" d="M241.9,241.7 L321.1,228.6"/><path class="sky-guide" d="M321.1,228.6 L278.0,192.2"/>
 <circle class="real-star" cx="241.9" cy="241.7" r="1.19" opacity="0.93"/><circle class="real-star" cx="130.5" cy="225.5" r="1.10" opacity="0.91"/><circle class="real-star" cx="334.2" cy="405.3" r="1.21" opacity="0.94"/><circle class="real-star" cx="207.6" cy="349.8" r="1.22" opacity="0.94"/><circle class="real-star" cx="2.6" cy="250.5" r="1.23" opacity="0.94"/><circle class="real-star" cx="118.0" cy="332.2" r="1.32" opacity="0.97"/><circle class="real-star" cx="85.8" cy="399.0" r="2.14" opacity="1.00"/><circle class="real-star" cx="948.5" cy="351.4" r="1.32" opacity="0.97"/><circle class="real-star" cx="905.3" cy="331.4" r="1.33" opacity="0.97"/><circle class="real-star" cx="874.3" cy="321.9" r="1.29" opacity="0.96"/><circle class="real-star" cx="794.6" cy="383.2" r="2.20" opacity="1.00"/><circle class="real-star" cx="941.0" cy="251.3" r="1.18" opacity="0.93"/><circle class="real-star" cx="779.3" cy="301.4" r="1.11" opacity="0.91"/><circle class="real-star" cx="639.4" cy="418.0" r="1.67" opacity="1.00"/><circle class="real-star" cx="636.6" cy="356.3" r="1.01" opacity="0.89"/><circle class="real-star" cx="591.4" cy="421.3" r="1.40" opacity="0.98"/><circle class="real-star" cx="679.1" cy="244.9" r="1.18" opacity="0.93"/><circle class="real-star" cx="844.6" cy="158.6" r="1.10" opacity="0.91"/><circle class="real-star" cx="569.2" cy="391.1" r="1.32" opacity="0.97"/><circle class="real-star" cx="752.9" cy="131.7" r="2.17" opacity="1.00"/><circle class="real-star" cx="559.1" cy="348.5" r="1.21" opacity="0.94"/><circle class="real-star" cx="543.1" cy="187.2" r="1.81" opacity="1.00"/><circle class="real-star" cx="103.9" cy="62.0" r="1.58" opacity="1.00"/><circle class="real-star" cx="404.9" cy="198.1" r="1.03" opacity="0.89"/><circle class="real-star" cx="408.2" cy="384.6" r="1.62" opacity="1.00"/><circle class="real-star" cx="278.0" cy="192.2" r="1.02" opacity="0.89"/><circle class="real-star" cx="321.1" cy="228.6" r="1.00" opacity="0.88"/>
-
 <g class="moon-group" transform="translate(229.7 379.0)">
   <circle r="23" fill="#fff0bd" opacity=".10" filter="url(#moonGlow)"/>
   <circle r="8.4" fill="#fff4d7"/>
@@ -802,7 +806,6 @@
           <span>Sen doğduğun gece, gökyüzüne bir yıldız daha eklendi.</span>
         </div>
       </div>
-
     </section>
 
     <!-- 100 sebep kavanozu -->
@@ -849,6 +852,18 @@
           <div class="photo-fallback">foto4.jpg eklendiğinde burada görünecek</div>
           <img src="foto4.jpg" alt="Tayfun ve Açelya 4" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
         </div>
+      </div>
+    </section>
+
+    <!-- Bizden Kısa Bir Video -->
+    <section class="section-card">
+      <h2 class="section-title">Bizden Kısa Bir Video</h2>
+      <p class="section-sub">Dokunarak başlatabilirsin (video.mp4)</p>
+      <div class="video-wrap">
+        <video controls playsinline preload="metadata" poster="foto1.jpg">
+          <source src="video.mp4" type="video/mp4" />
+          Tarayıcın video oynatmayı desteklemiyor.
+        </video>
       </div>
     </section>
 
@@ -934,22 +949,22 @@
   </div>
 
   <script>
-    // Fotoğrafları büyütme ve kapatma
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+
     function openLightbox(imageSrc) {
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImage = document.getElementById("lightboxImage");
+      if (!lightbox || !lightboxImage || !imageSrc) return;
       lightboxImage.src = imageSrc;
       lightbox.classList.add("open");
       document.body.style.overflow = "hidden";
     }
 
     function closeLightbox() {
-      const lightbox = document.getElementById("lightbox");
+      if (!lightbox) return;
       lightbox.classList.remove("open");
       document.body.style.overflow = "";
     }
 
-    // Fotoğraf kutularına doğrudan tıklama ve klavye desteği.
     document.querySelectorAll(".photo-item").forEach((item) => {
       const image = item.querySelector("img");
       const imageSrc = item.dataset.photo || (image ? image.getAttribute("src") : "");
@@ -975,219 +990,78 @@
     const intro = document.getElementById("intro-screen");
     const main = document.getElementById("main-content");
 
-    openBtn.addEventListener("click", () => {
-      intro.classList.add("hidden");
-      main.classList.add("visible");
+    if (openBtn && intro && main) {
+      openBtn.addEventListener("click", () => {
+        intro.classList.add("hidden");
+        main.classList.add("visible");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
 
-      // Zarfı açma tıklaması kullanıcı etkileşimi olduğu için müziği başlatmayı dene.
-      const ytPlayer = document.getElementById("ytPlayer");
-      if (ytPlayer && !ytPlayer.dataset.autoplayStarted) {
-        ytPlayer.dataset.autoplayStarted = "true";
-        ytPlayer.src = "https://www.youtube.com/embed/QhwRyFdBN8Q?autoplay=1&playsinline=1";
-      }
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    // Canlı sayaç: 11 Ekim 2026 12:23 (Türkiye saati +03:00)
+    // Canlı sayaç
     const startDate = new Date("2026-10-11T12:23:00+03:00").getTime();
 
     function updateCounter() {
-      const now = Date.now();
-      const diff = Math.max(0, now - startDate);
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("days").textContent = days;
-      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      const diff = Math.max(0, Date.now() - startDate);
+      const d = document.getElementById("days");
+      const h = document.getElementById("hours");
+      const m = document.getElementById("minutes");
+      const s = document.getElementById("seconds");
+      if (d) d.textContent = Math.floor(diff / 86400000);
+      if (h) h.textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, "0");
+      if (m) m.textContent = String(Math.floor(diff / 60000) % 60).padStart(2, "0");
+      if (s) s.textContent = String(Math.floor(diff / 1000) % 60).padStart(2, "0");
     }
-
     updateCounter();
     setInterval(updateCounter, 1000);
 
-    // Tek kullanımlık kupon işaretleme
-    function useCoupon(el) {
-      if (el.classList.contains("used")) return;
-      el.classList.add("used");
-      const status = el.querySelector(".coupon-status");
-      status.textContent = "Kullanıldı ✓";
+    // 100 sebep kavanozu
+    const reasons = [
+      "Gülüşün odadaki tüm gerginliği siliyor.",
+      "Bana sabrettiğin her an için.",
+      "Edirne'den başlayan o ilk hikaye için.",
+      "En yorgun günümde bile sesinin yetmesi için.",
+      "Beni olduğum gibi kabul ettiğin için."
+    ];
+    while (reasons.length < 100) {
+      reasons.push("Seni sevmemin #" + (reasons.length + 1) + ". sebebi: sadece sen olduğun için.");
     }
 
-    // Üç tıklamadan sonra kaybolan Hayır butonu
-    const noBtn = document.getElementById("noBtn");
-    const stage = document.getElementById("btnStage");
-    let noClickCount = 0;
+    const pool = reasons.map((text, idx) => ({ num: idx + 1, text }));
+    const drawBtn = document.getElementById("drawReasonBtn");
+    const reasonNumber = document.getElementById("reasonNumber");
+    const reasonText = document.getElementById("reasonText");
+    const reasonProgress = document.getElementById("reasonProgress");
+    const reasonFinish = document.getElementById("reasonFinish");
 
-    function moveNoButton() {
-      const stageRect = stage.getBoundingClientRect();
-      const btnRect = noBtn.getBoundingClientRect();
-
-      const maxX = Math.max(20, stageRect.width - btnRect.width - 10);
-      const maxY = Math.max(10, stageRect.height - btnRect.height - 10);
-
-      const randX = Math.floor(Math.random() * maxX);
-      const randY = Math.floor(Math.random() * maxY);
-
-      noBtn.style.position = "absolute";
-      noBtn.style.left = randX + "px";
-      noBtn.style.top = randY + "px";
-    }
-
-    noBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      noClickCount += 1;
-      if (noClickCount >= 3) {
-        noBtn.style.display = "none";
-        return;
-      }
-      moveNoButton();
-    });
-
-
-    // 100 sevgi notu: her not yalnızca bir kez gösterilir.
-    const loveReasons = [      'Çünkü gülüşün en sıradan günümü bile güzelleştiriyor.',
-      'Çünkü sesini duyunca içim huzurla doluyor.',
-      'Çünkü yanımdayken kendimi evimde gibi hissediyorum.',
-      'Çünkü gözlerinle bazen tek kelime etmeden konuşuyorsun.',
-      'Çünkü en küçük şeyleri bile özel hâle getiriyorsun.',
-      'Çünkü seninle gülmek başka güzel.',
-      'Çünkü varlığın bana güç veriyor.',
-      'Çünkü hayallerini anlatırken gözlerinin parlamasını seviyorum.',
-      'Çünkü bazen sadece yanında sessizce durmak bile yetiyor.',
-      'Çünkü kalbime iyi geliyorsun.',
-      'Çünkü kendin gibi olmandan daha güzel bir şey yok.',
-      'Çünkü birlikte biriktirdiğimiz anılar çok kıymetli.',
-      'Çünkü bana sabretmeyi ve dinlemeyi öğretiyorsun.',
-      'Çünkü mutlu olduğunda ben de mutlu oluyorum.',
-      'Çünkü üzgünken bile ne kadar değerli olduğunu unutmuyorum.',
-      'Çünkü bakışların içimi ısıtıyor.',
-      'Çünkü seninle gelecek hayali kurabiliyorum.',
-      'Çünkü en güzel tesadüfüm sensin.',
-      'Çünkü bir mesajın bile günümü değiştirebiliyor.',
-      'Çünkü yan yana yürümek bile benim için özel.',
-      'Çünkü küçük mutlulukları paylaşmayı seviyorsun.',
-      'Çünkü bana kendimi daha iyi biri olmak isterken bulduruyorsun.',
-      'Çünkü kahkahalarını tekrar tekrar duymak istiyorum.',
-      'Çünkü seninle zamanın nasıl geçtiğini anlamıyorum.',
-      'Çünkü bazen tek bir sarılman her şeye yetiyor.',
-      'Çünkü kendine has hâllerin var ve hepsini seviyorum.',
-      'Çünkü bana güzel şeylerin hâlâ mümkün olduğunu hatırlatıyorsun.',
-      'Çünkü birlikte susmak bile hiç sıkıcı değil.',
-      'Çünkü en güzel planlarımda sen varsın.',
-      'Çünkü yanında kendim olabiliyorum.',
-      'Çünkü gözlerinin içindeki neşeyi seviyorum.',
-      'Çünkü bana umut veriyorsun.',
-      'Çünkü seninle sıradan bir gün bile hatıraya dönüşüyor.',
-      'Çünkü elini tuttuğumda dünya biraz daha sakinleşiyor.',
-      'Çünkü düşüncelerin ve fikirlerin benim için değerli.',
-      'Çünkü kendine özgü gülüşünü hiçbir şeye değişmem.',
-      'Çünkü uzak olsak bile aklımın bir köşesinde hep varsın.',
-      'Çünkü birlikte öğrenmek ve büyümek istiyorum.',
-      'Çünkü bana sevginin emek vermek olduğunu hatırlatıyorsun.',
-      'Çünkü seninle kurduğum küçük hayaller bile kocaman.',
-      'Çünkü güzel kalbinle dünyayı güzelleştiriyorsun.',
-      'Çünkü bazen adını görmek bile yüzümü güldürüyor.',
-      'Çünkü seninle paylaştığım her anın ayrı bir yeri var.',
-      'Çünkü heyecanını benimle paylaşmanı seviyorum.',
-      'Çünkü bana kendimi şanslı hissettiriyorsun.',
-      'Çünkü en sevdiğim hikâyenin içindesin.',
-      'Çünkü sarılınca hiçbir yere gitmek istemiyorum.',
-      'Çünkü birlikte yeni yerler keşfetmek istiyorum.',
-      'Çünkü küçük sürprizleri güzelleştiriyorsun.',
-      'Çünkü senin mutluluğun benim için önemli.',
-      'Çünkü hayatıma kattığın renkleri seviyorum.',
-      'Çünkü bazen bir bakışın bütün günümü güzelleştiriyor.',
-      'Çünkü sana anlatacak şeylerim hiç bitmiyor.',
-      'Çünkü seninle geleceğe daha umutla bakıyorum.',
-      'Çünkü en güzel anlarımın içinde sen varsın.',
-      'Çünkü bana sevginin sadece söz değil, davranış olduğunu gösteriyorsun.',
-      'Çünkü birlikte aşacağımız şeylere inanıyorum.',
-      'Çünkü yanında zaman geçirmek bana iyi geliyor.',
-      'Çünkü kendine has tatlı inatlarını bile seviyorum.',
-      'Çünkü bir şeyi heyecanla anlatışını dinlemeyi seviyorum.',
-      'Çünkü seninle her mevsimin ayrı güzel olacağını düşünüyorum.',
-      'Çünkü varlığın hayatımda güzel bir iz bıraktı.',
-      'Çünkü seninle yeni anılar biriktirmek istiyorum.',
-      'Çünkü gülümsemeni korumak için çabalamak istiyorum.',
-      'Çünkü bana dünyada tek bir kişinin bile çok şey değiştirebileceğini gösterdin.',
-      'Çünkü bazen hiçbir şey yapmadan yanında olmak yetiyor.',
-      'Çünkü en sevdiğim bildirimlerden biri senden gelen mesaj.',
-      'Çünkü birlikte yaşlanma fikri bile içimi ısıtıyor.',
-      'Çünkü her gün seni yeniden tanımayı seviyorum.',
-      'Çünkü kusursuz olmak zorunda değilsin; sen olduğun için güzelsin.',
-      'Çünkü fikir ayrılıklarımızda bile birbirimizi anlamayı öğrenebiliriz.',
-      'Çünkü bana daha dikkatli ve düşünceli olmayı hatırlatıyorsun.',
-      'Çünkü en güzel tesadüfümün adısın.',
-      'Çünkü seninle paylaşılan bir kahve bile unutulmaz olabilir.',
-      'Çünkü yanında kendimi daha cesur hissediyorum.',
-      'Çünkü gözlerinin içindeki ışığı seviyorum.',
-      'Çünkü birlikte gülüp birlikte çözüm bulabilmeyi istiyorum.',
-      'Çünkü her fotoğrafımızda ayrı bir an saklı.',
-      'Çünkü seninle konuşmak günün en güzel kısmı olabiliyor.',
-      'Çünkü bana sevginin kıymetini hatırlatıyorsun.',
-      'Çünkü küçük detayları fark etmeni seviyorum.',
-      'Çünkü hayata kattığın zarafeti seviyorum.',
-      'Çünkü seninle yeni başlangıçlar düşünmek güzel.',
-      'Çünkü bana ilham veriyorsun.',
-      'Çünkü en sevdiğim yer bazen sadece yanın oluyor.',
-      'Çünkü kalbimde sana ait çok özel bir yer var.',
-      'Çünkü birlikte kurduğumuz hayaller için emek vermek istiyorum.',
-      'Çünkü içtenliğini seviyorum.',
-      'Çünkü seninle her şey daha anlamlı geliyor.',
-      'Çünkü bana en güzel anların paylaşınca çoğaldığını gösteriyorsun.',
-      'Çünkü seni tanımış olmak hayatımın güzel bir parçası.',
-      'Çünkü her hâlinle kendine özgüsün.',
-      'Çünkü birlikte geçirdiğimiz zamanın değerini biliyorum.',
-      'Çünkü sana güzel günler yaşatmak istiyorum.',
-      'Çünkü seninle bir ömürlük anılar biriktirmeyi hayal ediyorum.',
-      'Çünkü bugün de seni seçiyorum.',
-      'Çünkü yarın da seni tanımaya devam etmek istiyorum.',
-      'Çünkü 100 sebep yazsam da anlatmaya yetmeyecek.',
-      'Çünkü bütün bu sebeplerin en güzeli sensin: Açelya.',
-      'Çünkü seni sevmek, her gün yeniden iyi ki demek.'];
-    for (let i = loveReasons.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [loveReasons[i], loveReasons[j]] = [loveReasons[j], loveReasons[i]];
-    }
-    let reasonIndex = 0;
-    const drawReasonBtn = document.getElementById("drawReasonBtn");
-    if (drawReasonBtn) {
-      drawReasonBtn.addEventListener("click", () => {
-        if (reasonIndex >= loveReasons.length) return;
-        document.getElementById("reasonNumber").textContent = `${reasonIndex + 1} / 100`;
-        document.getElementById("reasonText").textContent = loveReasons[reasonIndex];
-        document.getElementById("reasonProgress").textContent = `${reasonIndex + 1} güzel sebep keşfedildi.`;
-        reasonIndex += 1;
-        if (reasonIndex === loveReasons.length) {
-          drawReasonBtn.textContent = "Notların hepsi açıldı ❤️";
-          drawReasonBtn.disabled = true;
-          document.getElementById("reasonFinish").hidden = false;
-          document.getElementById("reasonProgress").textContent = "100 / 100 — Hepsi senin için.";
+    if (drawBtn) {
+      drawBtn.addEventListener("click", () => {
+        if (pool.length === 0) return;
+        const pickIndex = Math.floor(Math.random() * pool.length);
+        const picked = pool.splice(pickIndex, 1)[0];
+        reasonNumber.textContent = "Sebep #" + picked.num;
+        reasonText.textContent = picked.text;
+        const drawn = 100 - pool.length;
+        reasonProgress.textContent = drawn + " / 100 sebep çekildi.";
+        if (pool.length === 0) {
+          drawBtn.disabled = true;
+          reasonFinish.hidden = false;
         }
       });
     }
 
-    // Evet tıklanınca bugünün tarihi
-    const yesBtn = document.getElementById("yesBtn");
-    const acceptedBox = document.getElementById("acceptedBox");
-    const todayDateText = document.getElementById("todayDateText");
+    // Kuponlar
+    function useCoupon(el) {
+      if (!el || el.classList.contains("used")) return;
+      el.classList.add("used");
+      const status = el.querySelector(".coupon-status");
+      if (status) status.textContent = "Kullanıldı ✓";
+    }
 
-    yesBtn.addEventListener("click", () => {
-      const today = new Date();
-      const formatted = today.toLocaleDateString("tr-TR", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      });
-      todayDateText.textContent = formatted;
-      stage.style.display = "none";
-      acceptedBox.style.display = "block";
-    });
-  </script>
-</body>
-</html>
+    // Kaçan Hayır butonu
+    const noBtn = document.getElementById("noBtn");
+    const stage = document.getElementById("btnStage");
+
+    function moveNoButton(e) {
+      if (e) e.preventDefault();
+      if (!noBtn || !stage)
